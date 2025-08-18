@@ -4,6 +4,7 @@ import { PinoLogger } from '@mastra/loggers';
 import { LibSQLStore } from '@mastra/libsql';
 import { weatherWorkflow } from './workflows/weather-workflow';
 import { weatherAgent } from './agents/weather-agent';
+import { CloudflareDeployer } from "@mastra/deployer-cloudflare";
 
 export const mastra = new Mastra({
   workflows: { weatherWorkflow },
@@ -16,4 +17,7 @@ export const mastra = new Mastra({
     name: 'Mastra',
     level: 'info',
   }),
+  deployer: new CloudflareDeployer({
+    projectName: "mastra-agent"
+  })
 });
